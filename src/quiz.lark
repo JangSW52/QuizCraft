@@ -1,0 +1,21 @@
+start: _QUIZ STRING _LBRACE question+ _RBRACE
+question: _QUESTION STRING _LBRACE text option* answer points _RBRACE
+text: _TEXT _COLON STRING _SEMICOLON
+option: _OPTION STRING _COLON STRING _SEMICOLON
+answer: _ANSWER _COLON STRING _SEMICOLON
+points: _POINTS _COLON INTEGER _SEMICOLON
+
+_QUIZ: /quiz\b/
+_QUESTION: /question\b/
+_TEXT: /text\b/
+_OPTION: /option\b/
+_ANSWER: /answer\b/
+_POINTS: /points\b/
+_LBRACE: "{"
+_RBRACE: "}"
+_COLON: ":"
+_SEMICOLON: ";"
+INTEGER: /[+-]?[0-9]+/
+%import common.ESCAPED_STRING -> STRING
+%import common.WS
+%ignore WS

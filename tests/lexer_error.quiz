@@ -1,0 +1,9 @@
+quiz "Compiler Basics" {
+    question "Q1" {
+        text: "Which compiler phase creates tokens?";
+        @option "A": "Lexer";
+        option "B": "Parser";
+        answer: "A";
+        points: 10;
+    }
+}

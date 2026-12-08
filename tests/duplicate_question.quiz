@@ -1,0 +1,18 @@
+quiz "Compiler Pipeline" {
+    question "Q1" {
+        text: "Which phase produces a tree?";
+        option "A": "Lexer";
+        option "B": "Parser";
+        option "C": "IR";
+        answer: "B";
+        points: 2;
+    }
+    question "Q1" {
+        text: "Which phase checks \"answer\" references?";
+        option "A": "Lexer";
+        option "B": "Parser";
+        option "C": "Semantic analysis";
+        answer: "C";
+        points: 3;
+    }
+}
