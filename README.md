@@ -40,4 +40,4 @@ escapes. IDs and labels are case sensitive.
 - **Sema** checks unique question IDs, at least two options, unique labels, answer references and positive points. It prints the question symbol table.
 - **IR** lowers the validated AST to quiz and question records. The answer line shows its source label and resolved zero-based index. The backend uses the index for grading and the total for score display.
 
-See [diagnostics](docs/errors.md), the [Zoom runbook](docs/demo.md) and [AI usage](docs/AI_USAGE.md).
+See [diagnostics](docs/errors.md) and [AI usage](docs/AI_USAGE.md).
