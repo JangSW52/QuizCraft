@@ -1,12 +1,16 @@
-# AI 활용 내역
+# AI Usage
 
-1. **사용한 도구와 단계**  
-   팀에서 QuizScript의 입력 문법과 컴파일러 단계별 예상 출력을 설계했습니다. Codex는 이 자료를 바탕으로 Python/Lark 구현과 테스트를 작성하고 수정하는 데 사용했습니다.
-2. **AI가 도움이 된 사례**  
-   각 컴파일러 단계에 쉬운 정상 입력, 중간 난이도의 정상 입력, 오류 입력을 준비하는 데 도움을 받았습니다. 이를 통해 같은 입력을 여러 단계에서 실행하고, 각 단계의 출력과 종료 코드가 예상과 일치하는지 확인할 수 있었습니다.
-3. **AI가 틀렸던 부분과 수정**  
-   초기 구현은 팀 설계안과 다른 QuizScript 문법을 사용했고, 교수님이 지정한 `--phase` 명령도 지원하지 않았습니다. 제출한 예제와 데모 체크리스트를 기준으로 차이를 확인한 뒤, `quiz` 안에 `question`을 두는 구조와 공식 단계별 실행 명령을 지원하도록 수정했습니다.
-4. **테스트 방법**  
-   팀 제안서에 직접 작성한 `Compiler Basics`를 기준 입력으로 사용했습니다. 추가 정상·오류 입력과 자동 테스트는 Codex로 작성했습니다. 준비한 데모 케이스 12개가 통과했습니다. 예를 들어 `answer: "C";`는 구문 분석을 통과하지만, 해당 문항에 선택지 C가 없으면 의미 분석에서 `SEM004` 오류와 종료 코드 2가 나오는 것을 확인했습니다.
-5. **구두 질의응답에서 설명할 파일**  
-   `src/quiz.lark`에서는 퀴즈 안에 문항이 들어가는 구조와 각 필드의 문법을 설명합니다. `src/semantic.py`에서는 문항 ID의 중복을 확인하고, 정답으로 지정한 라벨이 해당 문항의 선택지에 존재하는지 검사하는 과정을 설명합니다.
+1. **Tools and stages**  
+   Our team designed the QuizScript input syntax and specified the expected output of each compiler phase. We used Codex to write and revise the Python/Lark implementation and tests based on that design.
+
+2. **Where AI helped**  
+   Codex helped prepare an easy valid input, a medium-difficulty valid input, and an invalid input for each compiler phase. This let us run the same input through multiple phases and check whether each phase produced the expected output and exit code.
+
+3. **What AI got wrong and how we corrected it**  
+   The initial implementation used a different QuizScript syntax from our proposal and did not support the instructor's required `--phase` option. We identified these differences by comparing the implementation with our submitted example and the demo checklist. We then revised it to support `question` blocks inside a `quiz` block and to accept the required phase commands.
+
+4. **How we tested**  
+   We used the `Compiler Basics` example that our team wrote for the proposal as the reference input. We used Codex to write additional valid and invalid inputs and the automated tests. All 12 demo cases passed. For example, `answer: "C";` passes parsing, but if the question has no option C, semantic analysis reports `SEM004` and exits with code 2.
+
+5. **Files we will explain during the demo Q&A**  
+   In `src/quiz.lark`, we will explain how questions are nested inside a quiz and how the grammar defines each field. In `src/semantic.py`, we will explain how the compiler detects duplicate question IDs and checks that the answer label matches an option in the same question.
