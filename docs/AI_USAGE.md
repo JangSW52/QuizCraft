@@ -1,7 +1,12 @@
-# AI usage
+# AI 활용 내역
 
-1. **Tools and stages.** OpenAI Codex drafted the Python/Lark implementation, phase commands, HTML backend, test harness and documentation. The team supplied the QuizScript design and the instructor's demo requirements.
-2. **Helpful example.** Codex built a repeatable set of good and bad inputs for all four phases. The demo command prints the expected and actual exit statuses for each case.
-3. **Incorrect output and correction.** The first generated version used a different QuizScript syntax and accepted custom stage flags. Comparing it against the team's submitted design and demo checklist exposed those mismatches. The implementation was updated to accept the submitted quiz blocks and the official `--phase` commands.
-4. **Testing.** The team's submitted Compiler Basics example is the hand-specified reference input. Codex added derived invalid inputs, a multi-question example, and CLI assertions for output, diagnostics and exit status.
-5. **Files for the viva.** Review `src/quiz.lark` for field and nesting rules and `src/semantic.py` for the symbol checks. Both presenters should confirm which files they can explain line by line before the demo.
+1. **사용한 도구와 단계**  
+   팀에서 QuizScript의 입력 문법과 컴파일러 단계별 예상 출력을 설계했습니다. Codex는 이 자료를 바탕으로 Python/Lark 구현과 테스트를 작성하고 수정하는 데 사용했습니다.
+2. **AI가 도움이 된 사례**  
+   각 컴파일러 단계에 쉬운 정상 입력, 중간 난이도의 정상 입력, 오류 입력을 준비하는 데 도움을 받았습니다. 이를 통해 같은 입력을 여러 단계에서 실행하고, 각 단계의 출력과 종료 코드가 예상과 일치하는지 확인할 수 있었습니다.
+3. **AI가 틀렸던 부분과 수정**  
+   초기 구현은 팀 설계안과 다른 QuizScript 문법을 사용했고, 교수님이 지정한 `--phase` 명령도 지원하지 않았습니다. 제출한 예제와 데모 체크리스트를 기준으로 차이를 확인한 뒤, `quiz` 안에 `question`을 두는 구조와 공식 단계별 실행 명령을 지원하도록 수정했습니다.
+4. **테스트 방법**  
+   팀 제안서에 직접 작성한 `Compiler Basics`를 기준 입력으로 사용했습니다. 추가 정상·오류 입력과 자동 테스트는 Codex로 작성했습니다. 준비한 데모 케이스 12개가 통과했습니다. 예를 들어 `answer: "C";`는 구문 분석을 통과하지만, 해당 문항에 선택지 C가 없으면 의미 분석에서 `SEM004` 오류와 종료 코드 2가 나오는 것을 확인했습니다.
+5. **구두 질의응답에서 설명할 파일**  
+   `src/quiz.lark`에서는 퀴즈 안에 문항이 들어가는 구조와 각 필드의 문법을 설명합니다. `src/semantic.py`에서는 문항 ID의 중복을 확인하고, 정답으로 지정한 라벨이 해당 문항의 선택지에 존재하는지 검사하는 과정을 설명합니다.
